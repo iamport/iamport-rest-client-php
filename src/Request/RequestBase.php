@@ -69,6 +69,15 @@ abstract class RequestBase
         return true;
     }
 
+    protected static function pathSegment(string $value): string
+    {
+        if ($value === '' || $value === '.' || $value === '..') {
+            throw new \InvalidArgumentException('Invalid path segment');
+        }
+
+        return rawurlencode($value);
+    }
+
     abstract public function path(): string;
 
     abstract public function attributes(): array;

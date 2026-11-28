@@ -176,7 +176,7 @@ class KcpQuick extends RequestBase
     {
         switch ($this->instanceType) {
             case 'deleteMember':
-                return Endpoint::KCPQUICK_MEMBERS . $this->member_id;
+                return Endpoint::KCPQUICK_MEMBERS . self::pathSegment($this->member_id);
                 break;
             case 'payMoney':
                 return Endpoint::KCPQUICK_PAYMENT_MONEY;

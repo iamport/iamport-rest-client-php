@@ -71,7 +71,7 @@ class Certification extends RequestBase
 
     public function path(): string
     {
-        return Endpoint::CERTIFICATIONS . $this->imp_uid;
+        return Endpoint::CERTIFICATIONS . self::pathSegment($this->imp_uid);
     }
 
     public function attributes(): array

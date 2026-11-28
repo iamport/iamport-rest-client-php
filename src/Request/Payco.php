@@ -43,7 +43,7 @@ class Payco extends RequestBase
      */
     public function path(): string
     {
-        return Endpoint::PAYCO . $this->imp_uid;
+        return Endpoint::PAYCO . self::pathSegment($this->imp_uid);
     }
 
     public function attributes(): array

@@ -104,7 +104,7 @@ class PaymentPrepare extends RequestBase
         if ($this->instanceType === 'store') {
             return Endpoint::PAYMENTS_PREPARE;
         } elseif ($this->instanceType === 'view') {
-            return Endpoint::PAYMENTS_PREPARE . '/' . $this->merchant_uid;
+            return Endpoint::PAYMENTS_PREPARE . '/' . self::pathSegment($this->merchant_uid);
         } elseif ($this->instanceType === 'update') {
             return Endpoint::PAYMENTS_PREPARE;
         }

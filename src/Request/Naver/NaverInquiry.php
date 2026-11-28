@@ -155,16 +155,16 @@ class NaverInquiry extends RequestBase
     {
         switch ($this->instanceType) {
             case 'list':
-                return Endpoint::PAYMENTS . $this->imp_uid . Endpoint::NAVER_PRODUCT_ORDERS;
+                return Endpoint::PAYMENTS . self::pathSegment($this->imp_uid) . Endpoint::NAVER_PRODUCT_ORDERS;
                 break;
             case 'single':
-                return Endpoint::NAVER_PRODUCT_ORDERS . '/' . $this->product_order_id;
+                return Endpoint::NAVER_PRODUCT_ORDERS . '/' . self::pathSegment($this->product_order_id);
                 break;
             case 'reviews':
                 return Endpoint::NAVER_REVIEWS;
                 break;
             case 'cashAmount':
-                return Endpoint::PAYMENTS . $this->imp_uid . Endpoint::NAVER_CASH_AMOUNT;
+                return Endpoint::PAYMENTS . self::pathSegment($this->imp_uid) . Endpoint::NAVER_CASH_AMOUNT;
                 break;
         }
     }

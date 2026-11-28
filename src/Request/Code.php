@@ -105,13 +105,13 @@ class Code extends RequestBase
                 return Endpoint::CARDS;
                 break;
             case 'card':
-                return Endpoint::CARDS . '/' . $this->card_standard_code;
+                return Endpoint::CARDS . '/' . self::pathSegment($this->card_standard_code);
                 break;
             case 'banks':
                 return Endpoint::BANKS;
                 break;
             case 'bank':
-                return Endpoint::BANKS . '/' . $this->bank_standard_code;
+                return Endpoint::BANKS . '/' . self::pathSegment($this->bank_standard_code);
                 break;
             default:
                 return null;

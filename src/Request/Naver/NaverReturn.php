@@ -271,7 +271,7 @@ class NaverReturn extends RequestBase
                 break;
         }
 
-        return Endpoint::PAYMENTS . $this->imp_uid . $endPoint;
+        return Endpoint::PAYMENTS . self::pathSegment($this->imp_uid) . $endPoint;
     }
 
     public function attributes(): array

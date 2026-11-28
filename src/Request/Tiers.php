@@ -52,7 +52,7 @@ class Tiers extends RequestBase
      */
     public function path(): string
     {
-        return Endpoint::TIERS . $this->tier_code;
+        return Endpoint::TIERS . self::pathSegment($this->tier_code);
     }
 
     public function attributes(): array

@@ -302,12 +302,12 @@ class Receipt extends RequestBase
             case 'view':
             case 'issue':
             case 'cancel':
-                return Endpoint::RECEIPT . $this->imp_uid;
+                return Endpoint::RECEIPT . self::pathSegment($this->imp_uid);
                 break;
             case 'viewExternal':
             case 'issueExternal':
             case 'cancelExternal':
-                return Endpoint::RECEIPT_EXTERNAL . $this->merchant_uid;
+                return Endpoint::RECEIPT_EXTERNAL . self::pathSegment($this->merchant_uid);
                 break;
             default:
                 return true;

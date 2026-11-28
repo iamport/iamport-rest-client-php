@@ -310,7 +310,7 @@ $iamport = new Iamport('YOUR_IMP_REST_API_KEY', 'YOUR_IMP_REST_API_SECRET');
 try {
 
     // 조회한 결제 정보
-    $result = $iamport->request('GET', 'http://api.iamport.kr/API_URI', [
+    $result = $iamport->request('GET', '/API_URI', [
         'body' => [
             // form data
         ],
@@ -351,7 +351,7 @@ $result = $iamport->callApi($payment);
 // 직접호출시 client 설정
 $result = $iamport->request(
     'GET',
-    'https://https://api.iamport.kr/{API_URI}',
+    '/{API_URI}',
     [
         'body' => [
             // form data

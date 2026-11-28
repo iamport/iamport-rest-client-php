@@ -242,7 +242,7 @@ class Cvs extends RequestBase
                 return Endpoint::CVS;
                 break;
             case 'revoke':
-                return Endpoint::CVS . '/' . $this->imp_uid;
+                return Endpoint::CVS . '/' . self::pathSegment($this->imp_uid);
                 break;
             default:
                 return '';

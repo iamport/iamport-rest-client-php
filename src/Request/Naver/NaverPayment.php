@@ -61,9 +61,9 @@ class NaverPayment extends RequestBase
     public function path(): string
     {
         if ($this->instanceType === 'point') {
-            return Endpoint::PAYMENTS . $this->imp_uid . Endpoint::NAVER_POINT;
+            return Endpoint::PAYMENTS . self::pathSegment($this->imp_uid) . Endpoint::NAVER_POINT;
         } elseif ($this->instanceType === 'confirm') {
-            return Endpoint::PAYMENTS . $this->imp_uid . Endpoint::NAVER_CONFIRM;
+            return Endpoint::PAYMENTS . self::pathSegment($this->imp_uid) . Endpoint::NAVER_CONFIRM;
         }
     }
 

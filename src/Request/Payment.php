@@ -247,22 +247,22 @@ class Payment extends RequestBase
     public function path(): string
     {
         if ($this->instanceType === 'withImpUid') {
-            return Endpoint::PAYMENTS . $this->imp_uid;
+            return Endpoint::PAYMENTS . self::pathSegment($this->imp_uid);
         } elseif ($this->instanceType === 'listImpUid') {
             return Endpoint::PAYMENTS;
         } elseif ($this->instanceType === 'listStatus') {
-            return Endpoint::PAYMENTS_STATUS . $this->payment_status;
+            return Endpoint::PAYMENTS_STATUS . self::pathSegment($this->payment_status);
         } elseif ($this->instanceType === 'balance') {
-            return Endpoint::PAYMENTS . $this->imp_uid . EndPoint::BALANCE;
+            return Endpoint::PAYMENTS . self::pathSegment($this->imp_uid) . EndPoint::BALANCE;
         } else {
             $endPoint = '';
             if ($this->instanceType === 'withMerchantUid') {
-                $endPoint = Endpoint::PAYMENTS_FIND . $this->merchant_uid;
+                $endPoint = Endpoint::PAYMENTS_FIND . self::pathSegment($this->merchant_uid);
             } elseif ($this->instanceType === 'listMerchantUid') {
-                $endPoint = Endpoint::PAYMENTS_FIND_ALL . $this->merchant_uid;
+                $endPoint = Endpoint::PAYMENTS_FIND_ALL . self::pathSegment($this->merchant_uid);
             }
             if (in_array($this->payment_status, ['ready', 'paid', 'cancelled', 'failed'])) {
-                $endPoint .= '/' . $this->payment_status;
+                $endPoint .= '/' . self::pathSegment($this->payment_status);
             }
 
             return $endPoint;

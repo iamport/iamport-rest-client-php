@@ -244,22 +244,22 @@ class NaverOrder extends RequestBase
     {
         switch ($this->instanceType) {
             case 'cancel':
-                return Endpoint::PAYMENTS . $this->imp_uid . Endpoint::NAVER_CANCEL;
+                return Endpoint::PAYMENTS . self::pathSegment($this->imp_uid) . Endpoint::NAVER_CANCEL;
                 break;
             case 'ship':
-                return Endpoint::PAYMENTS . $this->imp_uid . Endpoint::NAVER_SHIP;
+                return Endpoint::PAYMENTS . self::pathSegment($this->imp_uid) . Endpoint::NAVER_SHIP;
                 break;
             case 'shipExchange':
-                return Endpoint::PAYMENTS . $this->imp_uid . Endpoint::NAVER_SHIP_EXCHANGED;
+                return Endpoint::PAYMENTS . self::pathSegment($this->imp_uid) . Endpoint::NAVER_SHIP_EXCHANGED;
                 break;
             case 'place':
-                return Endpoint::PAYMENTS . $this->imp_uid . Endpoint::NAVER_PLACE;
+                return Endpoint::PAYMENTS . self::pathSegment($this->imp_uid) . Endpoint::NAVER_PLACE;
                 break;
             case 'approveCancel':
-                return Endpoint::PAYMENTS . $this->imp_uid . Endpoint::NAVER_APPROVE_CANCEL;
+                return Endpoint::PAYMENTS . self::pathSegment($this->imp_uid) . Endpoint::NAVER_APPROVE_CANCEL;
                 break;
             case 'collectExchanged':
-                return Endpoint::PAYMENTS . $this->imp_uid . Endpoint::NAVER_COLLECT_EXCHANGED;
+                return Endpoint::PAYMENTS . self::pathSegment($this->imp_uid) . Endpoint::NAVER_COLLECT_EXCHANGED;
                 break;
             default:
                 return '';

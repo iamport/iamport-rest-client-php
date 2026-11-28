@@ -118,7 +118,7 @@ class EscrowLogis extends RequestBase
      */
     public function path(): string
     {
-        return Endpoint::ESCROW . $this->imp_uid;
+        return Endpoint::ESCROW . self::pathSegment($this->imp_uid);
     }
 
     public function attributes(): array

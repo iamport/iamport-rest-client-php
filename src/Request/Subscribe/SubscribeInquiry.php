@@ -216,16 +216,16 @@ class SubscribeInquiry extends RequestBase
         switch ($this->instanceType) {
             case 'withMerchantUid':
             case 'updateSchedule':
-                return Endpoint::SBCR_PAYMENTS_SCHEDULE . $this->merchant_uid;
+                return Endpoint::SBCR_PAYMENTS_SCHEDULE . self::pathSegment($this->merchant_uid);
                 break;
             case 'withCustomerUid':
-                return Endpoint::SBCR_PAYMENTS_SCHEDULE . 'customers/' . $this->customer_uid;
+                return Endpoint::SBCR_PAYMENTS_SCHEDULE . 'customers/' . self::pathSegment($this->customer_uid);
                 break;
             case 'retry':
-                return Endpoint::SBCR_PAYMENTS_SCHEDULE . $this->merchant_uid . '/retry';
+                return Endpoint::SBCR_PAYMENTS_SCHEDULE . self::pathSegment($this->merchant_uid) . '/retry';
                 break;
             case 'reschedule':
-                return Endpoint::SBCR_PAYMENTS_SCHEDULE . $this->merchant_uid . '/reschedule';
+                return Endpoint::SBCR_PAYMENTS_SCHEDULE . self::pathSegment($this->merchant_uid) . '/reschedule';
                 break;
             default:
                 return '';

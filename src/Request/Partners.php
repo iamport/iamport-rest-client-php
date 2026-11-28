@@ -64,7 +64,7 @@ class Partners extends RequestBase
      */
     public function path(): string
     {
-        return Endpoint::PARTNERS_RECEIPTS . $this->imp_uid;
+        return Endpoint::PARTNERS_RECEIPTS . self::pathSegment($this->imp_uid);
     }
 
     public function attributes(): array

@@ -304,7 +304,7 @@ class Vbank extends RequestBase
                 break;
             case 'delete':
             case 'edit':
-                return Endpoint::VBANKS . '/' . $this->imp_uid;
+                return Endpoint::VBANKS . '/' . self::pathSegment($this->imp_uid);
                 break;
             case 'view':
                 return Endpoint::VBANKS_HOLDER;
